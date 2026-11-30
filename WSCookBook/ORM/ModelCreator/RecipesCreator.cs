@@ -8,12 +8,12 @@ namespace WSCookBook.ORM.ModelCreator
         {
             Recipes recipes = new Recipes();
             {
-                recipes.RecipeId = Convert.ToInt32(dataReader["RecipeID"]);
-                recipes.RecipesName = Convert.ToString(dataReader["RecipeName"]);
-                recipes.UserId = Convert.ToString(dataReader["UserID"]);
-                recipes.CatId = Convert.ToInt16(dataReader["CatID"]);
-                recipes.PreperationMethod = Convert.ToString(dataReader["RecipeInstructions"]);
-                recipes.DishPhoto = Convert.ToString(dataReader["RecipeImage"]);
+                recipes.RecipeId = Convert.ToInt16(dataReader["RecipeId"]);
+                recipes.RecipesName = Convert.ToString(dataReader["RecipesName"]);
+                recipes.UserId = Convert.ToString(dataReader["UserId"]);
+                recipes.CatId = Convert.ToInt16(dataReader["CatId"]);
+                recipes.PreperationMethod = Convert.ToString(dataReader["PreperationMethod"]);
+                recipes.DishPhoto = Convert.ToString(dataReader["DishPhoto"]);
             }
             return recipes;
         }

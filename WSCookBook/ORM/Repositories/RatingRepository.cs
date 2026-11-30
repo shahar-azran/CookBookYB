@@ -1,7 +1,8 @@
-﻿using DTO_Library.Models;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Data;
+using System.Data.OleDb;
+using DTO_Library.Models;
 using WSCookBook.ORM.ModelCreator;
 namespace WSCookBook.ORM.Repositories
 {
@@ -17,20 +18,22 @@ namespace WSCookBook.ORM.Repositories
             return this.dBContext.ChangeData(sql) > 0;
         }
 
-        public bool Insert(Rating obj)
+        public bool Insert(Rating rating)
         {
-            string sql = $@"INSERT INTO Ratings (RatingId, UserId, RecipeId, RatingValue)" +
-                         $@" VALUES (@RatingId, @UserId, @RecipeId, @RatingValue)";
-            this.dBContext.AddParameter("@RatingId", obj.RatingID);
-            this.dBContext.AddParameter("@UserId", obj.UserId);
-            this.dBContext.AddParameter("@RecipeId", obj.RecipeId);
-            this.dBContext.AddParameter("@RatingValue", obj.Score);
+            string sql = $@"INSERT INTO Ratings (UserId, RecipeId, Score, [Comment]) " +
+                         $@"VALUES (@UserId, @RecipeId, @Score, @Comment)";
+
+            this.dBContext.AddParameter("@UserId", rating.UserId);
+            this.dBContext.AddParameter("@RecipeId", rating.RecipeId);
+            this.dBContext.AddParameter("@Score", rating.Score);
+            this.dBContext.AddParameter("@Comment", rating.Comment);
+
             return this.dBContext.ChangeData(sql) > 0;
         }
 
         public Rating Select(string id)
         {
-            string sql = $"SELECT * FROM Ratings WHERE RatingId = @RatingId";
+            string sql = $"SELECT * FROM Ratings WHERE RatingId = {id}";
             using (IDataReader reader = this.dBContext.Select(sql))
             {
                 reader.Read();
@@ -61,6 +64,32 @@ namespace WSCookBook.ORM.Repositories
             this.dBContext.AddParameter("@RecipeId", item.RecipeId);
             this.dBContext.AddParameter("@RatingValue", item.Score);
             return this.dBContext.ChangeData(sql) > 0;
+        }
+
+        public List<Rating> GetRatingsByRecipeId(int recipeId)
+        {
+            List<Rating> ratingsList = new List<Rating>();
+
+            string sql = $@"SELECT Ratings.RatingId, Ratings.UserId, Ratings.RecipeId, Ratings.Comment, Ratings.Score FROM Ratings WHERE Ratings.RecipeId = {recipeId}";
+
+            using (IDataReader reader = this.dBContext.Select(sql))
+            {
+                while (reader.Read())
+                {
+                    Rating rating = new Rating
+                    {
+                        RatingID = Convert.ToInt16(reader["RatingID"]),
+                        UserId = Convert.ToString(reader["UserId"]),
+                        RecipeId = Convert.ToInt16(reader["RecipeId"]),
+                        Score = Convert.ToInt16(reader["Score"]),
+                        Comment = reader["Comment"].ToString()
+                    };
+
+                    ratingsList.Add(rating);
+                }
+            }
+
+            return ratingsList;
         }
     }
 }

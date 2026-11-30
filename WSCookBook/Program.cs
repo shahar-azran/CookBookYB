@@ -1,4 +1,3 @@
-
 namespace WSCookBook
 {
     public class Program
@@ -14,6 +13,11 @@ namespace WSCookBook
             builder.Services.AddEndpointsApiExplorer();
             builder.Services.AddSwaggerGen();
 
+            // --- להוסיף כאן (לפני var app = builder.Build()) ---
+            builder.Services.AddDistributedMemoryCache();
+            builder.Services.AddSession();
+            // ----------------------------------------------------
+
             var app = builder.Build();
 
             // Configure the HTTP request pipeline.
@@ -23,8 +27,11 @@ namespace WSCookBook
                 app.UseSwaggerUI();
             }
 
-            app.UseAuthorization();
+            // --- להוסיף כאן (לפני app.MapControllers()) ---
+            app.UseSession();
+            // -----------------------------------------------
 
+            app.UseAuthorization();
 
             app.MapControllers();
 

@@ -11,7 +11,7 @@ namespace WSCookBook.ORM
         RecipesCreator recipesCreator;
         UnitCreator unitCreator;
         UserCreator userCreator;
-
+        IngredientAmountCreator ingredientAmountCreator;
         public CatagoriesCreator CatagoriesCreator
         {
             get
@@ -89,7 +89,17 @@ namespace WSCookBook.ORM
                 return this.userCreator;
             }
         }
-
+        public IngredientAmountCreator IngredientAmountCreator
+        {
+            get
+            {
+                if (this.ingredientAmountCreator == null)
+                {
+                    this.ingredientAmountCreator = new IngredientAmountCreator();
+                }
+                return this.ingredientAmountCreator;
+            }
+        }
 
     }
 }

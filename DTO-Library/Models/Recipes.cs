@@ -25,6 +25,8 @@ namespace DTO_Library.Models
         [ImgCheck(ErrorMessage = "Image must be a valid file ending with .jpg, .png, or .gif")]
         public string DishPhoto { get; set; }
 
+        public List<IngredientAmount> Ingredients { get; set; } = new List<IngredientAmount>();
+
         public Recipes() { }
 
         public Recipes(int recipeId, string userId, int catId, string recipesName, string preperationMethod, string dishPhoto)

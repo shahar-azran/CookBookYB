@@ -14,22 +14,20 @@ namespace WSCookBook.ORM.Repositories
 
         public bool Delete(string id)
         {
-            string sql = $"DELETE FROM Catagories WHERE CatagoryId = '{id}'";
+            string sql = $"DELETE FROM Catagories WHERE CatId = {id}";
             return this.dBContext.ChangeData(sql) > 0;
         }
 
         public bool Insert(Catagories obj)
         {
-            string sql = $@"INSERT INTO Catagories (CatagoryId, CatagoryName)" +
-                         $@" VALUES (@CatagoryId, @CatagoryName)";
-            this.dBContext.AddParameter("@CatagoryId", obj.CatId);
+            string sql = "INSERT INTO Catagories (CatagoryName) VALUES (@CatagoryName)";
             this.dBContext.AddParameter("@CatagoryName", obj.CatagoryName);
             return this.dBContext.ChangeData(sql) > 0;
         }
 
-        public Catagories Select(string id)
+        public Catagories Select(int id)
         {
-            string sql = $"SELECT * FROM Catagories WHERE CatagoryId = @CatagoryId";
+            string sql = @$"SELECT Catagories.CatId, Catagories.CatagoryName FROM Catagories WHERE Catagories.CatId = {id}";
             using (IDataReader reader = this.dBContext.Select(sql))
             {
                 reader.Read();
@@ -54,10 +52,21 @@ namespace WSCookBook.ORM.Repositories
 
         public bool Update(Catagories item)
         {
-            string sql = $"UPDATE Catagories SET CatagoryName = @CatagoryName WHERE CatagoryId = @CatagoryId";
-            this.dBContext.AddParameter("@CatagoryId", item.CatId);
+            string sql = "UPDATE Catagories SET CatagoryName = @CatagoryName WHERE CatId = @CatId";
             this.dBContext.AddParameter("@CatagoryName", item.CatagoryName);
+            this.dBContext.AddParameter("@CatId", item.CatId);
             return this.dBContext.ChangeData(sql) > 0;
+        }
+
+        Catagories I_Repository<Catagories>.Select(string id)
+        {
+            string sql = $"SELECT * FROM Catagories WHERE CatagoryId = @CatagoryId";
+            using (IDataReader reader = this.dBContext.Select(sql))
+            {
+                reader.Read();
+                return this.modelCreator.CatagoriesCreator.CreateModel(reader);
+            }
+            return null;
         }
     }
 }

@@ -17,13 +17,12 @@ namespace WSCookBook.ORM.Repositories
             return this.dBContext.ChangeData(sql) > 0;
         }
 
-        public bool Insert(LikedRecipe obj)
+        public bool Insert(LikedRecipe recipe)
         {
-            string sql = $@"INSERT INTO LikedRecipes (LikedRecipeId, UserId, RecipeId)" +
-                         $@" VALUES (@LikedRecipeId, @UserId, @RecipeId)";
-            this.dBContext.AddParameter("@LikedRecipeId", obj.LikeId);
-            this.dBContext.AddParameter("@UserId", obj.UserId);
-            this.dBContext.AddParameter("@RecipeId", obj.RecipeId);
+            string sql = $@"INSERT INTO LikedRecipes (UserId, RecipeId)" +
+                         $@" VALUES (@UserId, @RecipeId)";
+            this.dBContext.AddParameter("@UserId", recipe.UserId);
+            this.dBContext.AddParameter("@RecipeId", recipe.RecipeId);
             return this.dBContext.ChangeData(sql) > 0;
         }
 
@@ -58,6 +57,13 @@ namespace WSCookBook.ORM.Repositories
             this.dBContext.AddParameter("@LikedRecipeId", item.LikeId);
             this.dBContext.AddParameter("@UserId", item.UserId);
             this.dBContext.AddParameter("@RecipeId", item.RecipeId);
+            return this.dBContext.ChangeData(sql) > 0;
+        }
+        public bool DeleteLike(string userId, int recipeId)
+        {
+            string sql = "DELETE FROM LikedRecipes WHERE UserId = @UserId AND RecipeId = @RecipeId";
+            this.dBContext.AddParameter("@UserId", userId);
+            this.dBContext.AddParameter("@RecipeId", recipeId);
             return this.dBContext.ChangeData(sql) > 0;
         }
     }

@@ -11,7 +11,6 @@ namespace WSCookBook.ORM.ModelCreator
             {
                 ingredient.IngredientID = Convert.ToInt16(dataReader["IngredientID"]);
                 ingredient.IngredientName = Convert.ToString(dataReader["IngredientName"]);
-                ingredient.UnitId = Convert.ToInt16(dataReader["UnitId"]);
             }
             return ingredient;
         }

@@ -44,8 +44,15 @@ namespace WSCookBook
 
         public int ChangeData(string sql)
         {
-            command.CommandText = sql;
-            return command.ExecuteNonQuery();
+            try
+            {
+                command.CommandText = sql;
+                return command.ExecuteNonQuery();
+            }
+            finally
+            {
+                command.Parameters.Clear();
+            }
         }
 
         public void OpenConnection()
@@ -65,8 +72,16 @@ namespace WSCookBook
 
         public IDataReader Select(string sql)
         {
-            command.CommandText = sql;
-            return command.ExecuteReader();
+            try
+            {
+                command.CommandText = sql;
+                IDataReader reader = command.ExecuteReader();
+                return reader;
+            }
+            finally
+            {
+                command.Parameters.Clear();
+            }
         }
 
         public void AddParameter(string parameterName, object value)

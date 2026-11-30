@@ -11,15 +11,12 @@ namespace DTO_Library.Models
         [StringLength(50, MinimumLength = 2, ErrorMessage = "Ingredient name must be between 2 and 50 characters.")]
         public string IngredientName { get; set; }
 
-        public int UnitId { get; set; }
-
         public Ingredient() { }
 
-        public Ingredient(int ingredientID, string ingredientName, int unitId)
+        public Ingredient(int ingredientID, string ingredientName)
         {
             IngredientID = ingredientID;
             IngredientName = ingredientName;
-            UnitId = unitId;
         }
     }
 }

@@ -30,9 +30,11 @@ namespace WSCookBook.ORM.Repositories
             return this.dBContext.ChangeData(sql) > 0;
         }
 
-        public User Select(string id)
+        public User Select(string userName, string password)
         {
-            string sql = $"SELECT * FROM Users WHERE UserId = @UserId";
+            string sql = @$"SELECT * FROM Users WHERE UserName = '{userName}' AND UserPassword = '{password}'";
+            this.dBContext.AddParameter("@UserName", userName);
+            this.dBContext.AddParameter("@UserPassword", password);
             using (IDataReader reader = this.dBContext.Select(sql))
             {
                 reader.Read();
@@ -57,12 +59,41 @@ namespace WSCookBook.ORM.Repositories
 
         public bool Update(User item)
         {
-            string sql = $"UPDATE set Users UserName = @UserName, UserEmail = @UserEmail, UserPassword = @UserPassword WHERE UserId = @UserId";
-            this.dBContext.AddParameter("@UserId", item.UserId);
+            string sql = "UPDATE Users SET UserName = @UserName, UserEmail = @UserEmail, UserPassword = @UserPassword WHERE UserId = @UserId";
             this.dBContext.AddParameter("@UserName", item.UserName);
             this.dBContext.AddParameter("@UserEmail", item.UserEmail);
             this.dBContext.AddParameter("@UserPassword", item.UserPassword);
+            this.dBContext.AddParameter("@UserId", item.UserId);
             return this.dBContext.ChangeData(sql) > 0;
+        }
+
+        public bool MakeAdmin(string userId)
+        {
+            string sql = "INSERT INTO UserAdmin (UserId) VALUES (@UserId)";
+            this.dBContext.AddParameter("@UserId", userId);
+            return this.dBContext.ChangeData(sql) > 0;
+        }
+
+        User I_Repository<User>.Select(string id)
+        {
+            string sql = @$"SELECT * FROM Users WHERE UserId = {id}";
+            this.dBContext.AddParameter("@UserId", id);
+            using (IDataReader reader = this.dBContext.Select(sql))
+            {
+                reader.Read();
+                return this.modelCreator.UserCreator.CreateModel(reader);
+            }
+            return null;
+        }
+
+        public bool IsUserAdmin(string userId)
+        {
+            string sql = $"SELECT * FROM UserAdmin WHERE UserId = '{userId}'";
+            this.dBContext.AddParameter("@UserId", userId);
+            using (IDataReader reader = this.dBContext.Select(sql))
+            {
+                return reader.Read();
+            }
         }
     }
 }

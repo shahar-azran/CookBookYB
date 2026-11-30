@@ -12,12 +12,9 @@ namespace DTO_Library.Models.Attributes
                 return false;
             }
             string str = value as string;
-            foreach (char c in str)
+            if (string.IsNullOrEmpty(str))
             {
-                if (char.IsDigit(c))
-                {
-                    return false;
-                }
+                return false;
             }
             if (str[0] < 'A' || str[0] > 'Z')
             {
@@ -25,7 +22,11 @@ namespace DTO_Library.Models.Attributes
             }
             for (int i = 1; i < str.Length; i++)
             {
-                if (str[i] < 'a' || str[i] > 'z')
+                bool isLower = str[i] >= 'a' && str[i] <= 'z';
+                bool isUpper = str[i] >= 'A' && str[i] <= 'Z';
+                bool isSpace = str[i] == ' ';
+
+                if (!isLower && !isUpper && !isSpace)
                 {
                     return false;
                 }
